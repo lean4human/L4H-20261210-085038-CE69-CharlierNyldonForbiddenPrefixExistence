@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-085038-CE69-CharlierNyldonForbiddenPrefixExistence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a forbidden prefix $p\\in A^*$ that does not belong to $F$?",
+          "title": "A binary forbidden prefix for Nyldon words outside Proposition 9",
+          "value": "This determines whether Proposition 9 accounts for every forbidden prefix on the smallest nontrivial ordered alphabet. A positive answer shows that $F$ is a proper subset of the binary forbidden-prefix language."
+        },
+        "zh": {
+          "statement": "是否存在不属于 $F$ 的禁前缀 $p\\in A^*$？",
+          "title": "命题 9 的族之外是否存在二元 Nyldon 禁前缀",
+          "value": "这检验命题 9 的充分条件在二元字母表上是否也有必要性。若答案为是，则 $F$ 是二元禁前缀语言的真子集。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Émilie Charlier",
+          "Manon Philibert",
+          "Manon Stipulanti"
+        ],
+        "locator": "arXiv:1804.09735v2, §3, “Prefixes of Nyldon words”, Open Problem 11, second sentence, printed and PDF p. 6. This entry asks the existence question for the alphabet {0,1}.",
+        "path": "README.md",
+        "prior_credit": "Charlier, Philibert, and Stipulanti give a sufficient condition in Proposition 9 and ask whether it is exhaustive in Open Problem 11. The fixed TrureTuring declaration proves existence outside that family on the binary alphabet.",
+        "revision": "17e8fa5746a8c30df0cebcdad7503d29232ca741",
+        "sha256": "2be441b67a27d5a9930a450617b1c050ce1860302da1a9a5472e8561280047d7"
+      },
+      "state": "preparing",
+      "target_digest": "41324a350fb4d714237f33cefc762891a227eb204f1d83b083fa8f94dbb03954"
+    }
+  }
 }
