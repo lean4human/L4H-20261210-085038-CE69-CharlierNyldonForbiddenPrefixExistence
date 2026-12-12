@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A=\\{0,1\\}$ with $0<1$, and order finite words lexicographically, with a proper prefix preceding the word that extends it. Write $A^*$ for all finite words, including the empty word $\\varepsilon$.",
+      "id": "alphabet-order",
+      "lean_fragment": "abbrev NyldonForbiddenPrefix.Word := List (Fin 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Nyldon word is a nonempty word that cannot be factored as a lexicographically nondecreasing sequence of strictly shorter Nyldon words. In particular, each letter is Nyldon.",
+      "id": "nyldon-membership",
+      "lean_fragment": "def NyldonForbiddenPrefix.Nyldon (w : NyldonForbiddenPrefix.Word) : Prop :=\n  w ≠ [] ∧ ¬ ∃ fs : List NyldonForbiddenPrefix.Word, fs.flatten = w ∧ fs.Pairwise (· ≤ ·) ∧\n    ∀ x ∈ fs, ∃ _ : x.length < w.length, NyldonForbiddenPrefix.Nyldon x\ntermination_by w.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Nyldon factorization is a factorization into a lexicographically nondecreasing sequence of Nyldon words.",
+      "id": "nyldon-factorization",
+      "lean_fragment": "def NyldonForbiddenPrefix.Factorization\n    (w : NyldonForbiddenPrefix.Word) (fs : List NyldonForbiddenPrefix.Word) : Prop :=\n  fs.flatten = w ∧ fs.Pairwise (· ≤ ·) ∧ ∀ x ∈ fs, NyldonForbiddenPrefix.Nyldon x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A word $p\\in A^*$ is a forbidden prefix if $pu$ is not Nyldon for every $u\\in A^*$, including $u=\\varepsilon$.",
+      "id": "forbidden-prefix",
+      "lean_fragment": "def NyldonForbiddenPrefix.ForbiddenPrefix (p : NyldonForbiddenPrefix.Word) : Prop :=\n  ∀ u : NyldonForbiddenPrefix.Word, ¬ NyldonForbiddenPrefix.Nyldon (p ++ u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The family $F$ of Proposition 9 consists of words $p$ admitting a decomposition $p=p_1p_2p_3$ with $p_i\\in A^*$, such that $p_1$ is Nyldon, $p_1\\le_{\\mathrm{lex}}p_2$, and for every $u\\in A^*$ and every Nyldon factorization $(n_1,\\ldots,n_k)$ of $p_2p_3u$ with $k\\ge 1$, one has $|n_1|\\ge |p_2|$.",
+      "id": "proposition-nine-family",
+      "lean_fragment": "def NyldonForbiddenPrefix.FamilyF (p : NyldonForbiddenPrefix.Word) : Prop :=\n  ∃ p₁ p₂ p₃ : NyldonForbiddenPrefix.Word,\n    p = p₁ ++ p₂ ++ p₃ ∧ NyldonForbiddenPrefix.Nyldon p₁ ∧ p₁ ≤ p₂ ∧\n    ∀ (u n : NyldonForbiddenPrefix.Word) (ns : List NyldonForbiddenPrefix.Word),\n      NyldonForbiddenPrefix.Factorization (p₂ ++ p₃ ++ u) (n :: ns) →\n        p₂.length ≤ n.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a forbidden prefix $p\\in A^*$ that does not belong to $F$?",
+      "id": "existence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ p : NyldonForbiddenPrefix.Word,\n    NyldonForbiddenPrefix.ForbiddenPrefix p ∧ ¬ NyldonForbiddenPrefix.FamilyF p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9e1cb939be0e2eb46010218a774ec1f8c7303ca3",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks for one binary prefix outside that family whose every finite extension fails to be Nyldon, including the extension by the empty word. An affirmative answer makes the family a proper subset of the binary forbidden prefixes.",
+      "credit": "Émilie Charlier, Manon Philibert, and Manon Stipulanti pose the existence question in the second sentence of Open Problem Eleven in Nyldon words. Darij Grinberg introduced the Nyldon notion. Trureturing contributors supplied the later proof in the binary case.",
+      "motivation": "Proposition Nine gives a sufficient condition for a finite word to be a forbidden Nyldon prefix. The binary existence question tests whether the sufficient family exhausts the forbidden prefixes on the ordered alphabet of zero and one.",
+      "statement": "Does there exist a forbidden prefix $p\\in A^*$ that does not belong to $F$?",
+      "title": "A binary forbidden prefix for Nyldon words outside Proposition 9"
+    },
+    "zh": {
+      "contribution": "命题询问能否找到一个不属于命题九所给词族的二元前缀，使拼接任意有限后缀后都得不到 Nyldon 词，其中也包括拼接空词。肯定答案说明该词族是二元禁前缀语言的真子集。",
+      "credit": "Émilie Charlier、Manon Philibert 和 Manon Stipulanti 在《Nyldon words》的开放问题十一第二句提出存在性问题。Darij Grinberg 提出了 Nyldon 词的概念。Trureturing 贡献者后来给出了二元情形的证明。",
+      "motivation": "命题九给出了判定一个有限词为 Nyldon 禁前缀的充分条件。这个存在性问题检验该条件给出的词族是否涵盖由零和一组成的有序字母表上的所有禁前缀。",
+      "statement": "是否存在不属于 $F$ 的禁前缀 $p\\in A^*$？",
+      "title": "命题 9 的族之外是否存在二元 Nyldon 禁前缀"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-085038-CE69-CharlierNyldonForbiddenPrefixExistence",
+  "review_scope": {
+    "boundary_cases": "The definitions account for empty words and suffixes, and Nyldon words must be nonempty. The family length test takes factorizations with a first factor.",
+    "correspondence": {
+      "conclusion": "The existential target calls for a forbidden prefix outside the family guaranteed to be forbidden by Proposition Nine.",
+      "correspondence": "Lists encode words, append encodes concatenation, and a nonempty factor list exposes the first factor. Family membership has the quantifier order and length comparison of Proposition Nine.",
+      "definitions": "Section Two supplies finite words and their order. Definition Four supplies Nyldon words and factorizations. Definition Eight and Proposition Nine supply forbiddenness and the comparison family.",
+      "hypotheses": "The alphabet consists of zero and one in increasing order. Both the prefix and its suffix are finite, and the family uses the precise decomposition and first-factor length condition of Proposition Nine.",
+      "reviewer": "site-review-2pLvVyNxkpUpsBN6_F4Jz42I1VeJKiT92MTvFZbG3XI",
+      "scope": "The proposal covers the ordered binary instance of the second sentence. The first sentence asks separately for a characterization of the language, and the paper develops its definitions for arbitrary finite totally ordered alphabets.",
+      "source_statement": "The frozen statement is the binary specialization of the existence question expressly asked in the second sentence of Open Problem Eleven, Section Three, page six of arXiv version two."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines the predicates locally. The source credit is independent of the fixed Trureturing theorem used for the separate candidate proof.",
+    "domains": "Letters are finite ordinals of size two. Words are lists of these letters and factorizations are finite lists of words. Lengths are natural numbers.",
+    "nonvacuity": "The domain contains words of every finite length and both individual letters are Nyldon. The fixed declaration supplies a binary witness satisfying the existential target.",
+    "preparer": "site-publication-9e1cb939be0e2eb46010218a774ec1f8c7303ca3",
+    "reviewer": "site-review-2pLvVyNxkpUpsBN6_F4Jz42I1VeJKiT92MTvFZbG3XI",
+    "source_sha256": "a506bced3cf2e4dbbb26e9e03aae36c9ea3d8a7b98387abdcd71f21812b2a8a9",
+    "target_digest": "41324a350fb4d714237f33cefc762891a227eb204f1d83b083fa8f94dbb03954"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Émilie Charlier",
+      "Manon Philibert",
+      "Manon Stipulanti"
+    ],
+    "locator": "arXiv:1804.09735v2, Section 3, “Prefixes of Nyldon words”, Open Problem 11, second sentence, printed and PDF page 6. This entry asks the existence question on the ordered binary alphabet consisting of zero and one.",
+    "path": "README.md",
+    "prior_credit": "Charlier, Philibert, and Stipulanti give a sufficient condition in Proposition 9 and ask whether it is exhaustive in Open Problem 11. The fixed TrureTuring declaration proves existence outside that family on the binary alphabet.",
+    "revision": "9e1cb939be0e2eb46010218a774ec1f8c7303ca3",
+    "sha256": "a506bced3cf2e4dbbb26e9e03aae36c9ea3d8a7b98387abdcd71f21812b2a8a9"
+  },
+  "source_digest": "a506bced3cf2e4dbbb26e9e03aae36c9ea3d8a7b98387abdcd71f21812b2a8a9",
+  "sources": {
+    "README.md": {
+      "sha256": "a506bced3cf2e4dbbb26e9e03aae36c9ea3d8a7b98387abdcd71f21812b2a8a9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev NyldonForbiddenPrefix.Word := List (Fin 2)\n\n/-- Nyldon membership uses only strictly shorter factors, as in Definition 4. -/\ndef NyldonForbiddenPrefix.Nyldon (w : NyldonForbiddenPrefix.Word) : Prop :=\n  w ≠ [] ∧ ¬ ∃ fs : List NyldonForbiddenPrefix.Word, fs.flatten = w ∧ fs.Pairwise (· ≤ ·) ∧\n    ∀ x ∈ fs, ∃ _ : x.length < w.length, NyldonForbiddenPrefix.Nyldon x\ntermination_by w.length\n\n/-- A factorization into a lexicographically nondecreasing list of Nyldon words. -/\ndef NyldonForbiddenPrefix.Factorization\n    (w : NyldonForbiddenPrefix.Word) (fs : List NyldonForbiddenPrefix.Word) : Prop :=\n  fs.flatten = w ∧ fs.Pairwise (· ≤ ·) ∧ ∀ x ∈ fs, NyldonForbiddenPrefix.Nyldon x\n\ndef NyldonForbiddenPrefix.ForbiddenPrefix (p : NyldonForbiddenPrefix.Word) : Prop :=\n  ∀ u : NyldonForbiddenPrefix.Word, ¬ NyldonForbiddenPrefix.Nyldon (p ++ u)\n\n/-- Proposition 9 quantifies over all extensions and all factorizations with a first factor. -/\ndef NyldonForbiddenPrefix.FamilyF (p : NyldonForbiddenPrefix.Word) : Prop :=\n  ∃ p₁ p₂ p₃ : NyldonForbiddenPrefix.Word,\n    p = p₁ ++ p₂ ++ p₃ ∧ NyldonForbiddenPrefix.Nyldon p₁ ∧ p₁ ≤ p₂ ∧\n    ∀ (u n : NyldonForbiddenPrefix.Word) (ns : List NyldonForbiddenPrefix.Word),\n      NyldonForbiddenPrefix.Factorization (p₂ ++ p₃ ++ u) (n :: ns) →\n        p₂.length ≤ n.length\n\n/-- The existence question in Open Problem 11, over the ordered binary alphabet. -/\ndef wishpool_target_prop : Prop :=\n  ∃ p : NyldonForbiddenPrefix.Word,\n    NyldonForbiddenPrefix.ForbiddenPrefix p ∧ ¬ NyldonForbiddenPrefix.FamilyF p\n",
+    "state": "preparing",
+    "target_digest": "41324a350fb4d714237f33cefc762891a227eb204f1d83b083fa8f94dbb03954"
+  },
+  "target_id": "proposition"
+}

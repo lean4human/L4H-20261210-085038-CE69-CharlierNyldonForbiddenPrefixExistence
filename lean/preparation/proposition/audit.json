@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A proper prefix precedes its extension. The empty list remains a valid element of the word domain.",
+      "clause": "alphabet-order",
+      "conclusion": "Concatenation is list append, the empty word is the empty list, and length is the number of letters.",
+      "definitions": "The two ordered letters are the finite ordinals zero and one. Lists carry their induced lexicographic order.",
+      "dependencies": "The word type and its lexicographic order use the finite ordinal and list instances available from Mathlib.",
+      "hypotheses": "The alphabet is fixed to the explicitly described ordered binary instance of Section Two.",
+      "nonvacuity": "The domain includes the empty word and both one-letter words and has words of all finite lengths.",
+      "quantifiers": "Every word variable ranges over finite lists of letters, with no upper bound on word length.",
+      "scope_and_credit": "Charlier, Philibert, and Stipulanti set the general conventions in Section Two and specialize them to the binary alphabet before Example Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word fails the nonempty test. A one-letter word cannot be assembled from shorter nonempty factors.",
+      "clause": "nyldon-membership",
+      "conclusion": "A nonempty word is Nyldon precisely when there is no nondecreasing factorization into strictly shorter Nyldon words.",
+      "definitions": "Flattening expresses concatenation of the factors. Pairwise nondecreasing order is equivalent to the paper’s chain of adjacent inequalities by transitivity.",
+      "dependencies": "The recursive definition uses word length as its termination measure and the lexicographic order on the binary word type.",
+      "hypotheses": "The tested word is required to be nonempty. Every recursive call is guarded by a strict decrease in word length.",
+      "nonvacuity": "The one-letter words satisfy the predicate, while the word consisting of two zeros has a decomposition into two ordered Nyldon letters.",
+      "quantifiers": "For a fixed word, the definition excludes any factor list for which each factor is both strictly shorter and itself Nyldon.",
+      "scope_and_credit": "The recursion is Definition Four of the paper. The binary examples immediately following Proposition Five exercise both branches.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list factors the empty word. Any factorization of a nonempty word has a first factor.",
+      "clause": "nyldon-factorization",
+      "conclusion": "The three conjuncts express concatenation, lexicographically nondecreasing order, and Nyldon membership of each factor.",
+      "definitions": "The factor list represents the word through its flattening, with the original order of the factors preserved.",
+      "dependencies": "This predicate uses the recursive Nyldon definition and list order. Its statement requires no uniqueness theorem.",
+      "hypotheses": "The concatenation must equal the word being factored. Factors are nonempty by Nyldon membership.",
+      "nonvacuity": "A singleton containing either one-letter word supplies a factorization. Proposition Five gives existence for arbitrary finite words.",
+      "quantifiers": "For each candidate factor list, every member must satisfy the Nyldon predicate and every earlier factor must be at most every later factor.",
+      "scope_and_credit": "The factorization predicate is the final sentence of Definition Four, taking factor lists as in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty suffix tests the candidate itself. The empty prefix cannot be forbidden because a one-letter word is Nyldon.",
+      "clause": "forbidden-prefix",
+      "conclusion": "The predicate rules out Nyldon membership for the whole extended word for every choice of suffix.",
+      "definitions": "A word starts with the candidate precisely if it is the concatenation of that prefix and a finite suffix.",
+      "dependencies": "The only mathematical dependencies in this predicate are list append and recursive Nyldon membership.",
+      "hypotheses": "The extension is the suffix attached on the right and can have any finite length.",
+      "nonvacuity": "The quantifier imposes a genuine condition because both the empty suffix and every nonempty finite suffix are available.",
+      "quantifiers": "For each fixed candidate prefix, every finite suffix is quantified, including the empty suffix.",
+      "scope_and_credit": "Definition Eight defines forbiddenness by the absence of a Nyldon word beginning with the prefix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The third part and the extension may be empty. The first part is nonempty and its lexicographic comparison forces the second part to be nonempty.",
+      "clause": "proposition-nine-family",
+      "conclusion": "Under the factorization condition the length of the second decomposition part is at most the length of the first factor.",
+      "definitions": "A cons list has first factor n and arbitrary tail ns. Their concatenation is tested by the Nyldon factorization predicate on the last two decomposition parts and the suffix.",
+      "dependencies": "The implication uses the factorization predicate, concatenation, lexicographic order, and natural-number length comparison.",
+      "hypotheses": "The prefix must equal the concatenation of the three parts. The first part must be Nyldon and lexicographically at most the second part.",
+      "nonvacuity": "For an admissible first and second part the factored suffix is nonempty at every extension, so Proposition Five ensures some factorization has a first factor.",
+      "quantifiers": "Membership requires a single triple of finite words that works for every suffix and every factorization with a first factor.",
+      "scope_and_credit": "Proposition Nine supplies a sufficient family of forbidden prefixes. This clause identifies exactly the displayed family used by the original authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The word domain includes the empty word and forbiddenness itself excludes the empty prefix by the existence of a Nyldon letter.",
+      "clause": "existence",
+      "conclusion": "The target is the affirmative existential proposition for the original prove-or-disprove subquestion on binary words.",
+      "definitions": "The right-hand conjunct negates the entire family membership predicate, including the existence of a qualifying decomposition.",
+      "dependencies": "The frozen proposition depends on the stated forbidden-prefix and family definitions. The optional proof uses the separate pinned Trureturing declaration.",
+      "hypotheses": "The word ranges over the ordered binary alphabet and satisfies both requirements with the very same witness.",
+      "nonvacuity": "The pinned upstream result supplies an explicit finite binary witness and both conjuncts required by the frozen target.",
+      "quantifiers": "There is one existentially quantified finite binary word whose forbiddenness holds for every suffix and for which membership in the family fails.",
+      "scope_and_credit": "Open Problem Eleven, second sentence, is due to Charlier, Philibert, and Stipulanti. Its first sentence independently asks for a language characterization. Trureturing contributors supplied the later affirmative binary result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "14c9726189d58d1d13a4db2cfde9b8e9841966cd4719357e22a6fa1bb2366d50",
+  "repository": "lean4human/L4H-20261210-085038-CE69-CharlierNyldonForbiddenPrefixExistence",
+  "reviewer_operation": "site-review-2pLvVyNxkpUpsBN6_F4Jz42I1VeJKiT92MTvFZbG3XI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the ordered binary word domain, recursive Nyldon membership, Nyldon factorization, all-extension forbiddenness, the full Proposition Nine family and the existential conclusion outside that family. The proof of sufficiency in Proposition Nine and the explicit binary example of a later theorem have their own provenance. The first sentence of Open Problem Eleven asks for a distinct characterization. The target is limited to the binary alphabet illustrated by the original authors in Section Two.",
+  "source_digest": "a506bced3cf2e4dbbb26e9e03aae36c9ea3d8a7b98387abdcd71f21812b2a8a9",
+  "target_id": "proposition"
+}
